@@ -10,11 +10,15 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>For You ❤️</title>
+<title>A Little Dream for You 💜</title>
 
 <style>
 
-* { box-sizing: border-box; }
+* {
+
+  box-sizing: border-box;
+
+}
 
 body {
 
@@ -22,67 +26,239 @@ body {
 
   font-family: Georgia, serif;
 
-  background: linear-gradient(135deg, #ffe0e9, #f8c6d7, #fff0f5);
-
-  color: #71394f;
+  color: #59436f;
 
   text-align: center;
 
+  background: linear-gradient(
+
+    135deg,
+
+    #f8f1ff,
+
+    #e8d8ff,
+
+    #fdf8ff,
+
+    #e5d5fa
+
+  );
+
   min-height: 100vh;
+
+  overflow-x: hidden;
 
 }
 
-main { padding: 55px 20px; max-width: 650px; margin: auto; }
+main {
 
-h1 { font-size: 38px; }
+  max-width: 650px;
 
-p { font-size: 19px; line-height: 1.7; }
+  margin: auto;
 
-.heart { font-size: 65px; animation: beat 1s infinite; }
+  padding: 45px 20px 70px;
 
-@keyframes beat {
+  position: relative;
 
-  50% { transform: scale(1.2); }
+  z-index: 2;
+
+}
+
+h1 {
+
+  font-size: clamp(32px, 8vw, 46px);
+
+  color: #8b62b5;
+
+  margin-bottom: 15px;
+
+}
+
+h2 {
+
+  color: #9169b8;
+
+}
+
+p {
+
+  font-size: 18px;
+
+  line-height: 1.8;
+
+}
+
+.bow {
+
+  font-size: 65px;
+
+  animation: sway 3s ease-in-out infinite;
+
+  display: inline-block;
+
+}
+
+@keyframes sway {
+
+  0%, 100% { transform: rotate(-8deg); }
+
+  50% { transform: rotate(8deg); }
+
+}
+
+.subtitle {
+
+  color: #9b7db7;
+
+  font-style: italic;
 
 }
 
 .card {
 
-  background: rgba(255,255,255,.8);
+  background: rgba(255,255,255,.78);
 
-  padding: 28px;
+  border: 1px solid #e7d4fa;
 
-  border-radius: 22px;
+  padding: 27px 20px;
 
-  margin: 25px 0;
+  border-radius: 25px;
 
-  box-shadow: 0 8px 25px #b76b8240;
+  margin: 27px 0;
+
+  box-shadow: 0 8px 28px rgba(126, 85, 165, .13);
+
+  animation: appear 1s ease both;
+
+}
+
+@keyframes appear {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+  }
 
 }
 
 button {
 
-  border: 0;
+  border: none;
 
-  background: #c65379;
+  background: linear-gradient(135deg, #b48bdc, #9270bd);
 
   color: white;
 
-  padding: 14px 24px;
+  padding: 13px 23px;
 
   border-radius: 30px;
 
-  font-size: 17px;
+  font-family: Georgia, serif;
 
-  margin: 8px;
+  font-size: 16px;
+
+  margin: 8px 5px;
 
   cursor: pointer;
 
+  box-shadow: 0 5px 12px #a78acb55;
+
+  transition: .3s;
+
 }
 
-button:hover { background: #a83d63; }
+button:hover {
 
-#message { display: none; margin-top: 20px; }
+  transform: translateY(-4px) scale(1.04);
+
+}
+
+#message {
+
+  display: none;
+
+  color: #895eaa;
+
+  margin-top: 22px;
+
+  font-weight: bold;
+
+}
+
+.floating {
+
+  position: fixed;
+
+  bottom: -40px;
+
+  pointer-events: none;
+
+  z-index: 1;
+
+  animation: floatUp linear forwards;
+
+}
+
+@keyframes floatUp {
+
+  from {
+
+    transform: translateY(0) rotate(0deg);
+
+    opacity: 0;
+
+  }
+
+  15% { opacity: .8; }
+
+  to {
+
+    transform: translateY(-110vh) rotate(360deg);
+
+    opacity: 0;
+
+  }
+
+}
+
+.flower {
+
+  font-size: 27px;
+
+  margin: 0 7px;
+
+  display: inline-block;
+
+  animation: flowerMove 3s ease-in-out infinite;
+
+}
+
+@keyframes flowerMove {
+
+  50% { transform: translateY(-8px) rotate(15deg); }
+
+}
+
+.footer {
+
+  font-size: 15px;
+
+  color: #9879b4;
+
+  margin-top: 35px;
+
+}
 
 </style>
 
@@ -92,29 +268,77 @@ button:hover { background: #a83d63; }
 
 <main>
 
-  <div class="heart">❤️</div>
+  <div class="bow">🎀</div>
 
-  <h1>A Little Place for You</h1>
+  <h1>A Little Dream for You</h1>
 
-  <p>Some people make ordinary days feel special. This little website is dedicated to you.</p>
+  <p class="subtitle">
 
-  <div class="card">
+    A little universe filled with beautiful feelings 💜
 
-    <h2>A message for you 💌</h2>
+  </p>
 
-    <p>Even the smallest memories can become the most precious ones. I hope this page brings a little happiness to your day.</p>
+  <div>
+
+    <span class="flower">🌸</span>
+
+    <span class="flower">✨</span>
+
+    <span class="flower">🪻</span>
+
+    <span class="flower">✨</span>
+
+    <span class="flower">🌷</span>
 
   </div>
 
   <div class="card">
 
-    <h2>One little question...</h2>
+    <h2> A message for you 💌 </h2>
 
-    <p>Do you believe that some people come into our lives for a reason?</p>
+    <p>
 
-    <button onclick="answer('Yes ❤️')">Yes ❤️</button>
+      Some people make ordinary moments feel magical.
 
-    <button onclick="answer('Maybe 💗')">Maybe 💗</button>
+      Some memories stay in our hearts forever.
+
+      And sometimes, the smallest things mean the most.
+
+    </p>
+
+    <p>
+
+      This little corner is filled with sweetness,
+
+      memories and a little bit of magic.
+
+    </p>
+
+  </div>
+
+  <div class="card">
+
+    <h2>One little question... 💜</h2>
+
+    <p>
+
+      Do you believe that some people come into
+
+      our lives for a special reason?
+
+    </p>
+
+    <button onclick="answer('Yes ❤️')">
+
+      Yes ❤️
+
+    </button>
+
+    <button onclick="answer('Maybe 💗')">
+
+      Maybe 💗
+
+    </button>
 
     <p id="message"></p>
 
@@ -122,9 +346,37 @@ button:hover { background: #a83d63; }
 
   <div class="card">
 
+    <h2>A little reminder 🌷</h2>
+
+    <p>
+
+      You deserve beautiful moments, genuine happiness
+
+      and memories that make you smile.
+
+    </p>
+
+    <div class="bow">💜</div>
+
+  </div>
+
+  <div class="card">
+
     <h2>Our little corner ✨</h2>
 
-    <p>Made with care, just for you.</p>
+    <p>
+
+      A tiny place with a thousand little details
+
+      and a touch of lavender magic.
+
+    </p>
+
+  </div>
+
+  <div class="footer">
+
+    Made with love and a little magic 🎀
 
   </div>
 
@@ -140,7 +392,67 @@ function answer(choice) {
 
   message.textContent = "Your answer: " + choice;
 
+  createHearts();
+
 }
+
+function createHearts() {
+
+  for (let i = 0; i < 12; i++) {
+
+    setTimeout(() => {
+
+      const heart = document.createElement("div");
+
+      heart.className = "floating";
+
+      heart.textContent = ["💜", "💕", "✨", "🌸"][
+
+        Math.floor(Math.random() * 4)
+
+      ];
+
+      heart.style.left = Math.random() * 100 + "vw";
+
+      heart.style.fontSize = (18 + Math.random() * 20) + "px";
+
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 8500);
+
+    }, i * 150);
+
+  }
+
+}
+
+// Floating decorations
+
+setInterval(() => {
+
+  const decoration = document.createElement("div");
+
+  decoration.className = "floating";
+
+  decoration.textContent = ["💜", "♡", "✨", "🌸", "🎀"][
+
+    Math.floor(Math.random() * 5)
+
+  ];
+
+  decoration.style.left = Math.random() * 100 + "vw";
+
+  decoration.style.fontSize = (16 + Math.random() * 20) + "px";
+
+  decoration.style.animationDuration = (6 + Math.random() * 5) + "s";
+
+  document.body.appendChild(decoration);
+
+  setTimeout(() => decoration.remove(), 11000);
+
+}, 900);
 
 </script>
 
