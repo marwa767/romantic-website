@@ -216,9 +216,9 @@ const SUPABASE_ANON_KEY = "YOUR_PUBLISHABLE_KEY";
 
   if (
 
-    SUPABASE_URL === "YOUR_SUPABASE_PROJECT_URL" ||
+    const SUPABASE_URL = "https://pqztjhewmcaibawwadht.supabase.co";
 
-    SUPABASE_ANON_KEY === "YOUR_SUPABASE_ANON_KEY"
+const SUPABASE_ANON_KEY = "YOUR_PUBLISHABLE_KEY";
 
   ) {
 
