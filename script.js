@@ -1,293 +1,439 @@
 
 
-import websiteContent from "./Content.js";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const $ = (id) => document.getElementById(id);
+// SUPABASE CONNECTION
 
-const pages = [
+const SUPABASE_URL = "https://pqztjhewmcaibawwadht.supabase.co";
 
-  "welcomePage",
+const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
 
-  "envelopePage",
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-  "letterPage",
+// WEBSITE ELEMENTS
 
-  "questionsPage",
+const welcomePage = document.getElementById("welcomePage");
 
-  "closingPage"
+const envelopePage = document.getElementById("envelopePage");
 
-];
+const letterPage = document.getElementById("letterPage");
 
-let answers = {};
+const questionsPage = document.getElementById("questionsPage");
 
-let isSubmitting = false;
+const closingPage = document.getElementById("closingPage");
 
-// Show one page at a time
+const websiteTitle = document.getElementById("websiteTitle");
 
-function showPage(pageId) {
+const websiteSubtitle = document.getElementById("websiteSubtitle");
 
-  pages.forEach(id => {
+const openWorldButton = document.getElementById("openWorldButton");
 
-    $(id).classList.toggle("hidden", id !== pageId);
+const envelope = document.getElementById("envelope");
+
+const letterTitle = document.getElementById("letterTitle");
+
+const letterContent = document.getElementById("letterContent");
+
+const continueButton = document.getElementById("continueButton");
+
+const questionsContainer = document.getElementById("questionsContainer");
+
+const finalQuestion = document.getElementById("finalQuestion");
+
+const writtenAnswer = document.getElementById("writtenAnswer");
+
+const submitAnswers = document.getElementById("submitAnswers");
+
+const submitMessage = document.getElementById("submitMessage");
+
+const closingNote = document.getElementById("closingNote");
+
+const recipient = document.getElementById("recipient");
+
+let questions = [];
+
+let selectedAnswers = {};
+
+function showPage(pageToShow) {
+
+  const pages = [
+
+    welcomePage,
+
+    envelopePage,
+
+    letterPage,
+
+    questionsPage,
+
+    closingPage
+
+  ];
+
+  pages.forEach(page => {
+
+    if (page) page.style.display = "none";
 
   });
+
+  if (pageToShow) {
+
+    pageToShow.style.display = "block";
+
+  }
 
   window.scrollTo({ top: 0, behavior: "smooth" });
 
 }
 
-// Load website content
+function showError(message) {
 
-$("websiteTitle").textContent = websiteContent.title;
+  if (websiteSubtitle) {
 
-$("websiteSubtitle").textContent = websiteContent.subtitle;
+    websiteSubtitle.textContent = message;
 
-$("openWorldButton").textContent = websiteContent.buttonText;
+  }
 
-$("letterTitle").textContent = websiteContent.letterTitle;
-
-$("letterContent").textContent = websiteContent.letter;
-
-$("finalQuestion").textContent = websiteContent.finalQuestion.text;
-
-$("writtenAnswer").placeholder =
-
-  websiteContent.finalQuestion.placeholder;
-
-$("closingNote").textContent = websiteContent.closingNote;
-
-$("recipient").textContent = websiteContent.recipient;
-
-// Welcome button
-
-$("openWorldButton").addEventListener("click", () => {
-
-  showPage("envelopePage");
-
-});
-
-// Envelope animation
-
-function openEnvelope() {
-
-  const envelope = $("envelope");
-
-  if (envelope.classList.contains("open")) return;
-
-  envelope.classList.add("open");
-
-  setTimeout(() => {
-
-    showPage("letterPage");
-
-  }, 850);
+  console.error(message);
 
 }
 
-$("envelope").addEventListener("click", openEnvelope);
+// LOAD WEBSITE CONTENT FROM SUPABASE
 
-$("envelope").addEventListener("keydown", event => {
-
-  if (event.key === "Enter" || event.key === " ") {
-
-    event.preventDefault();
-
-    openEnvelope();
-
-  }
-
-});
-
-// Continue to questions
-
-$("continueButton").addEventListener("click", () => {
-
-  showPage("questionsPage");
-
-});
-
-// Generate all questions
-
-const questionsContainer = $("questionsContainer");
-
-websiteContent.questions.forEach(question => {
-
-  const card = document.createElement("div");
-
-  card.className = "card";
-
-  const number = document.createElement("p");
-
-  number.className = "question-number";
-
-  number.textContent = `QUESTION ${question.id}`;
-
-  const text = document.createElement("p");
-
-  text.className = "question-text";
-
-  text.textContent = question.text;
-
-  const buttons = document.createElement("div");
-
-  buttons.className = "answer-buttons";
-
-  question.options.forEach(option => {
-
-    const button = document.createElement("button");
-
-    button.type = "button";
-
-    button.className = "answer-button";
-
-    button.textContent = option;
-
-    button.addEventListener("click", () => {
-
-      answers[question.id] = option;
-
-      buttons.querySelectorAll("button").forEach(item => {
-
-        item.classList.remove("selected");
-
-        item.setAttribute("aria-pressed", "false");
-
-      });
-
-      button.classList.add("selected");
-
-      button.setAttribute("aria-pressed", "true");
-
-    });
-
-    button.setAttribute("aria-pressed", "false");
-
-    buttons.appendChild(button);
-
-  });
-
-  card.append(number, text, buttons);
-
-  questionsContainer.appendChild(card);
-
-});
-
-// Submit answers
-
-$("submitAnswers").addEventListener("click", async () => {
-
-  if (isSubmitting) return;
-
-  const message = $("submitMessage");
-
-  const writtenAnswer = $("writtenAnswer").value.trim();
-
-  // Check all seven questions
-
-  const allAnswered = websiteContent.questions.every(question =>
-
-    Boolean(answers[question.id])
-
-  );
-
-  if (!allAnswered) {
-
-    message.textContent = "Please answer all seven questions first ♡";
-
-    return;
-
-  }
-
-  if (!writtenAnswer) {
-
-    message.textContent = "Please write your final answer ♡";
-
-    $("writtenAnswer").focus();
-
-    return;
-
-  }
-
-  // Database configuration will be added in the next step
-
-  const SUPAconst SUPABASE_URL = "https://pqztjhewmcaibawwadht.supabase.co";
-
-const SUPABASE_ANON_KEY = "YOUR_PUBLISHABLE_KEY";
-
-  if (
-
-    const SUPABASE_URL = "https://pqztjhewmcaibawwadht.supabase.co";
-
-const SUPABASE_ANON_KEY = "YOUR_PUBLISHABLE_KEY";
-
-  ) {
-
-    message.textContent =
-
-      "The database is not connected yet. Your answers have NOT been saved. Please try again later ♡";
-
-    return;
-
-  }
-
-  isSubmitting = true;
-
-  const submitButton = $("submitAnswers");
-
-  submitButton.disabled = true;
-
-  submitButton.textContent = "Submitting...";
+async function loadWebsite() {
 
   try {
 
-    const { createClient } = await import(
+    const { data: letters, error: lettersError } =
 
-      "https://esm.sh/@supabase/supabase-js@2"
+      await supabase
+
+        .from("letters")
+
+        .select("*")
+
+        .order("id", { ascending: true });
+
+    if (lettersError) throw lettersError;
+
+    const { data: questionRows, error: questionsError } =
+
+      await supabase
+
+        .from("questions")
+
+        .select("*")
+
+        .order("id", { ascending: true });
+
+    if (questionsError) throw questionsError;
+
+    const mainLetter = letters.find(
+
+      letter => letter.title === "A Little Letter"
 
     );
 
-    const supabase = createClient(
+    const finalNote = letters.find(
 
-      SUPABASE_URL,
-
-      SUPABASE_ANON_KEY
+      letter => letter.title === "Final Note"
 
     );
 
-    const { error } = await supabase
+    if (!mainLetter) {
 
-      .from("responses")
+      throw new Error('The letter "A Little Letter" was not found.');
 
-      .insert({
+    }
 
-        answers: answers,
+    if (!finalNote) {
 
-        written_answer: writtenAnswer
+      throw new Error('The letter "Final Note" was not found.');
 
-      });
+    }
 
-    if (error) throw error;
+    questions = questionRows || [];
 
-    message.textContent = "Your answers have been submitted ♡";
+    if (websiteTitle) {
 
-    showPage("closingPage");
+      websiteTitle.textContent = "Welcome to Our Little World";
+
+    }
+
+    if (websiteSubtitle) {
+
+      websiteSubtitle.textContent =
+
+        "A little place filled with memories, letters and questions.";
+
+    }
+
+    if (letterTitle) {
+
+      letterTitle.textContent = mainLetter.title;
+
+    }
+
+    if (letterContent) {
+
+      letterContent.textContent = mainLetter.message;
+
+    }
+
+    if (closingNote) {
+
+      closingNote.textContent = finalNote.message;
+
+    }
+
+    if (recipient) {
+
+      recipient.textContent = "To: yahya";
+
+    }
+
+    renderQuestions();
+
+    showPage(welcomePage);
 
   } catch (error) {
 
-    console.error("Submission error:", error);
+    console.error("Website loading error:", error);
 
-    message.textContent =
+    showError(
 
-      "Something went wrong. Your answers were not saved. Please try again.";
+      "Something went wrong while loading the website. Please try again later."
 
-  } finally {
-
-    isSubmitting = false;
-
-    submitButton.disabled = false;
-
-    submitButton.textContent = websiteContent.submitButton;
+    );
 
   }
 
-});
+}
+
+// DISPLAY QUESTIONS
+
+function renderQuestions() {
+
+  if (!questionsContainer) return;
+
+  questionsContainer.innerHTML = "";
+
+  selectedAnswers = {};
+
+  questions.forEach(question => {
+
+    if (question.question_type === "text") {
+
+      if (finalQuestion) {
+
+        finalQuestion.textContent = question.question;
+
+      }
+
+      return;
+
+    }
+
+    const card = document.createElement("div");
+
+    card.className = "question-card";
+
+    const title = document.createElement("h3");
+
+    title.textContent = question.question;
+
+    card.appendChild(title);
+
+    let options = question.options || [];
+
+    if (typeof options === "string") {
+
+      try {
+
+        options = JSON.parse(options);
+
+      } catch {
+
+        options = [];
+
+      }
+
+    }
+
+    options.forEach(option => {
+
+      const button = document.createElement("button");
+
+      button.type = "button";
+
+      button.textContent = option;
+
+      button.className = "answer-button";
+
+      button.addEventListener("click", () => {
+
+        selectedAnswers[question.id] = option;
+
+        card.querySelectorAll("button").forEach(item => {
+
+          item.classList.remove("selected");
+
+        });
+
+        button.classList.add("selected");
+
+      });
+
+      card.appendChild(button);
+
+    });
+
+    questionsContainer.appendChild(card);
+
+  });
+
+}
+
+// NAVIGATION
+
+if (openWorldButton) {
+
+  openWorldButton.addEventListener("click", () => {
+
+    showPage(envelopePage);
+
+  });
+
+}
+
+if (envelope) {
+
+  envelope.addEventListener("click", () => {
+
+    showPage(letterPage);
+
+  });
+
+}
+
+if (continueButton) {
+
+  continueButton.addEventListener("click", () => {
+
+    showPage(questionsPage);
+
+  });
+
+}
+
+// SUBMIT ANSWERS TO SUPABASE
+
+if (submitAnswers) {
+
+  submitAnswers.addEventListener("click", async () => {
+
+    const choiceQuestions = questions.filter(
+
+      question => question.question_type !== "text"
+
+    );
+
+    const allAnswered = choiceQuestions.every(
+
+      question => selectedAnswers[question.id]
+
+    );
+
+    const writtenText = writtenAnswer
+
+      ? writtenAnswer.value.trim()
+
+      : "";
+
+    if (!allAnswered) {
+
+      if (submitMessage) {
+
+        submitMessage.textContent =
+
+          "Please answer all the questions first.";
+
+      }
+
+      return;
+
+    }
+
+    if (!writtenText) {
+
+      if (submitMessage) {
+
+        submitMessage.textContent =
+
+          "Please write your answer to the final question.";
+
+      }
+
+      return;
+
+    }
+
+    submitAnswers.disabled = true;
+
+    submitAnswers.textContent = "Sending...";
+
+    try {
+
+      const { error } = await supabase
+
+        .from("responses")
+
+        .insert([
+
+          {
+
+            answers: selectedAnswers,
+
+            written_answer: writtenText
+
+          }
+
+        ]);
+
+      if (error) throw error;
+
+      if (submitMessage) {
+
+        submitMessage.textContent = "Your answers have been saved.";
+
+      }
+
+      showPage(closingPage);
+
+    } catch (error) {
+
+      console.error("Submission error:", error);
+
+      if (submitMessage) {
+
+        submitMessage.textContent =
+
+          "Your answers could not be saved. Please try again.";
+
+      }
+
+    } finally {
+
+      submitAnswers.disabled = false;
+
+      submitAnswers.textContent = "Submit Answers";
+
+    }
+
+  });
+
+}
+
+// START WEBSITE
+
+loadWebsite();
