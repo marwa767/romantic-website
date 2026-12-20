@@ -210,9 +210,9 @@ $("submitAnswers").addEventListener("click", async () => {
 
   // Database configuration will be added in the next step
 
-  const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+  const SUPAconst SUPABASE_URL = "https://pqztjhewmcaibawwadht.supabase.co";
 
-  const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_ANON_KEY = "YOUR_PUBLISHABLE_KEY";
 
   if (
 
