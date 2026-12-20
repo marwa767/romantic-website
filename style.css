@@ -1,1 +1,136 @@
+css
 
+
+* {
+
+  margin: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  min-height: 100vh;
+
+  font-family: Georgia, serif;
+
+  background: linear-gradient(135deg, #fff0f5, #fce1eb, #f8d5e5);
+
+  color: #713b53;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  text-align: center;
+
+  overflow-x: hidden;
+
+}
+
+.welcome {
+
+  width: 90%;
+
+  max-width: 600px;
+
+  padding: 40px 25px;
+
+  background: rgba(255, 255, 255, 0.65);
+
+  border: 1px solid white;
+
+  border-radius: 25px;
+
+  box-shadow: 0 10px 35px rgba(150, 70, 100, 0.12);
+
+}
+
+.heart {
+
+  font-size: 65px;
+
+  color: #e88baa;
+
+  animation: heartbeat 1.5s infinite;
+
+}
+
+h1 {
+
+  font-size: 35px;
+
+  margin: 20px 0;
+
+  color: #a34f70;
+
+}
+
+p {
+
+  font-size: 17px;
+
+  line-height: 1.7;
+
+  margin: 15px 0;
+
+}
+
+button {
+
+  background: #d982a2;
+
+  color: white;
+
+  border: none;
+
+  border-radius: 30px;
+
+  padding: 15px 25px;
+
+  font-size: 16px;
+
+  cursor: pointer;
+
+  margin-top: 20px;
+
+  transition: 0.3s;
+
+}
+
+button:hover {
+
+  background: #b95e83;
+
+  transform: scale(1.05);
+
+}
+
+@keyframes heartbeat {
+
+  0%, 100% { transform: scale(1); }
+
+  50% { transform: scale(1.15); }
+
+}
+
+@media (max-width: 480px) {
+
+  h1 {
+
+    font-size: 27px;
+
+  }
+
+  .welcome {
+
+    padding: 30px 18px;
+
+  }
+
+}
