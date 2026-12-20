@@ -1,1 +1,149 @@
-HTML
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For You ❤️</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  font-family: Georgia, serif;
+
+  background: linear-gradient(135deg, #ffe0e9, #f8c6d7, #fff0f5);
+
+  color: #71394f;
+
+  text-align: center;
+
+  min-height: 100vh;
+
+}
+
+main { padding: 55px 20px; max-width: 650px; margin: auto; }
+
+h1 { font-size: 38px; }
+
+p { font-size: 19px; line-height: 1.7; }
+
+.heart { font-size: 65px; animation: beat 1s infinite; }
+
+@keyframes beat {
+
+  50% { transform: scale(1.2); }
+
+}
+
+.card {
+
+  background: rgba(255,255,255,.8);
+
+  padding: 28px;
+
+  border-radius: 22px;
+
+  margin: 25px 0;
+
+  box-shadow: 0 8px 25px #b76b8240;
+
+}
+
+button {
+
+  border: 0;
+
+  background: #c65379;
+
+  color: white;
+
+  padding: 14px 24px;
+
+  border-radius: 30px;
+
+  font-size: 17px;
+
+  margin: 8px;
+
+  cursor: pointer;
+
+}
+
+button:hover { background: #a83d63; }
+
+#message { display: none; margin-top: 20px; }
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+  <div class="heart">❤️</div>
+
+  <h1>A Little Place for You</h1>
+
+  <p>Some people make ordinary days feel special. This little website is dedicated to you.</p>
+
+  <div class="card">
+
+    <h2>A message for you 💌</h2>
+
+    <p>Even the smallest memories can become the most precious ones. I hope this page brings a little happiness to your day.</p>
+
+  </div>
+
+  <div class="card">
+
+    <h2>One little question...</h2>
+
+    <p>Do you believe that some people come into our lives for a reason?</p>
+
+    <button onclick="answer('Yes ❤️')">Yes ❤️</button>
+
+    <button onclick="answer('Maybe 💗')">Maybe 💗</button>
+
+    <p id="message"></p>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Our little corner ✨</h2>
+
+    <p>Made with care, just for you.</p>
+
+  </div>
+
+</main>
+
+<script>
+
+function answer(choice) {
+
+  const message = document.getElementById("message");
+
+  message.style.display = "block";
+
+  message.textContent = "Your answer: " + choice;
+
+}
+
+</script>
+
+</body>
+
+</html>
