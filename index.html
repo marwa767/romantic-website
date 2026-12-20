@@ -6,455 +6,173 @@
 
 <head>
 
-<meta charset="UTF-8">
+  <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>A Little Dream for You 💜</title>
+  <meta name="theme-color" content="#fce8f0">
 
-<style>
+  <meta name="description" content="A little place filled with memories, letters and questions.">
 
-* {
+  <title>Our Little World ♡</title>
 
-  box-sizing: border-box;
-
-}
-
-body {
-
-  margin: 0;
-
-  font-family: Georgia, serif;
-
-  color: #59436f;
-
-  text-align: center;
-
-  background: linear-gradient(
-
-    135deg,
-
-    #f8f1ff,
-
-    #e8d8ff,
-
-    #fdf8ff,
-
-    #e5d5fa
-
-  );
-
-  min-height: 100vh;
-
-  overflow-x: hidden;
-
-}
-
-main {
-
-  max-width: 650px;
-
-  margin: auto;
-
-  padding: 45px 20px 70px;
-
-  position: relative;
-
-  z-index: 2;
-
-}
-
-h1 {
-
-  font-size: clamp(32px, 8vw, 46px);
-
-  color: #8b62b5;
-
-  margin-bottom: 15px;
-
-}
-
-h2 {
-
-  color: #9169b8;
-
-}
-
-p {
-
-  font-size: 18px;
-
-  line-height: 1.8;
-
-}
-
-.bow {
-
-  font-size: 65px;
-
-  animation: sway 3s ease-in-out infinite;
-
-  display: inline-block;
-
-}
-
-@keyframes sway {
-
-  0%, 100% { transform: rotate(-8deg); }
-
-  50% { transform: rotate(8deg); }
-
-}
-
-.subtitle {
-
-  color: #9b7db7;
-
-  font-style: italic;
-
-}
-
-.card {
-
-  background: rgba(255,255,255,.78);
-
-  border: 1px solid #e7d4fa;
-
-  padding: 27px 20px;
-
-  border-radius: 25px;
-
-  margin: 27px 0;
-
-  box-shadow: 0 8px 28px rgba(126, 85, 165, .13);
-
-  animation: appear 1s ease both;
-
-}
-
-@keyframes appear {
-
-  from {
-
-    opacity: 0;
-
-    transform: translateY(20px);
-
-  }
-
-  to {
-
-    opacity: 1;
-
-    transform: translateY(0);
-
-  }
-
-}
-
-button {
-
-  border: none;
-
-  background: linear-gradient(135deg, #b48bdc, #9270bd);
-
-  color: white;
-
-  padding: 13px 23px;
-
-  border-radius: 30px;
-
-  font-family: Georgia, serif;
-
-  font-size: 16px;
-
-  margin: 8px 5px;
-
-  cursor: pointer;
-
-  box-shadow: 0 5px 12px #a78acb55;
-
-  transition: .3s;
-
-}
-
-button:hover {
-
-  transform: translateY(-4px) scale(1.04);
-
-}
-
-#message {
-
-  display: none;
-
-  color: #895eaa;
-
-  margin-top: 22px;
-
-  font-weight: bold;
-
-}
-
-.floating {
-
-  position: fixed;
-
-  bottom: -40px;
-
-  pointer-events: none;
-
-  z-index: 1;
-
-  animation: floatUp linear forwards;
-
-}
-
-@keyframes floatUp {
-
-  from {
-
-    transform: translateY(0) rotate(0deg);
-
-    opacity: 0;
-
-  }
-
-  15% { opacity: .8; }
-
-  to {
-
-    transform: translateY(-110vh) rotate(360deg);
-
-    opacity: 0;
-
-  }
-
-}
-
-.flower {
-
-  font-size: 27px;
-
-  margin: 0 7px;
-
-  display: inline-block;
-
-  animation: flowerMove 3s ease-in-out infinite;
-
-}
-
-@keyframes flowerMove {
-
-  50% { transform: translateY(-8px) rotate(15deg); }
-
-}
-
-.footer {
-
-  font-size: 15px;
-
-  color: #9879b4;
-
-  margin-top: 35px;
-
-}
-
-</style>
+  <link rel="stylesheet" href="./Style.css">
 
 </head>
 
 <body>
 
-<main>
+  <!-- Decorative navy stars -->
 
-  <div class="bow">🎀</div>
+  <div class="stars" aria-hidden="true">
 
-  <h1>A Little Dream for You</h1>
+    <span class="star" style="left:8%;top:25px">✦</span>
 
-  <p class="subtitle">
+    <span class="star" style="left:20%;top:65px">✧</span>
 
-    A little universe filled with beautiful feelings 💜
+    <span class="star" style="left:38%;top:18px">✦</span>
 
-  </p>
+    <span class="star" style="left:58%;top:55px">✧</span>
 
-  <div>
+    <span class="star" style="left:75%;top:20px">✦</span>
 
-    <span class="flower">🌸</span>
+    <span class="star" style="left:91%;top:65px">✧</span>
 
-    <span class="flower">✨</span>
-
-    <span class="flower">🪻</span>
-
-    <span class="flower">✨</span>
-
-    <span class="flower">🌷</span>
+    <span class="star" style="left:48%;top:85px">✦</span>
 
   </div>
 
-  <div class="card">
+  <main class="container">
 
-    <h2> A message for you 💌 </h2>
+    <!-- Welcome page -->
 
-    <p>
+    <section id="welcomePage" class="card" style="text-align:center">
 
-      Some people make ordinary moments feel magical.
+      <h1 id="websiteTitle">Welcome to Our Little World</h1>
 
-      Some memories stay in our hearts forever.
+      <p id="websiteSubtitle">
 
-      And sometimes, the smallest things mean the most.
+        A little place filled with memories, letters and questions.
 
-    </p>
+      </p>
 
-    <p>
+      <div style="font-size:45px;margin:30px">♡ ✨ ♡</div>
 
-      This little corner is filled with sweetness,
+      <button id="openWorldButton" class="primary-button">
 
-      memories and a little bit of magic.
+        Open My Little World
 
-    </p>
+      </button>
 
-  </div>
+    </section>
 
-  <div class="card">
+    <!-- Envelope page -->
 
-    <h2>One little question... 💜</h2>
+    <section id="envelopePage" class="card hidden" style="text-align:center">
 
-    <p>
+      <h2>A little letter for you ♡</h2>
 
-      Do you believe that some people come into
+      <p>There's something I want you to read...</p>
 
-      our lives for a special reason?
+      <div id="envelope" class="envelope" role="button" tabindex="0"
 
-    </p>
+        aria-label="Open the letter">
 
-    <button onclick="answer('Yes ❤️')">
+      </div>
 
-      Yes ❤️
+      <p>Tap the envelope to open it</p>
 
-    </button>
+    </section>
 
-    <button onclick="answer('Maybe 💗')">
+    <!-- Letter page -->
 
-      Maybe 💗
+    <section id="letterPage" class="card hidden">
 
-    </button>
+      <h2 id="letterTitle">A Letter From My Heart</h2>
 
-    <p id="message"></p>
+      <div id="letterContent" class="letter"></div>
 
-  </div>
+      <button id="continueButton" class="primary-button"
 
-  <div class="card">
+        style="margin-top:25px;width:100%">
 
-    <h2>A little reminder 🌷</h2>
+        Continue ♡
 
-    <p>
+      </button>
 
-      You deserve beautiful moments, genuine happiness
+    </section>
 
-      and memories that make you smile.
+    <!-- Questions page -->
 
-    </p>
+    <section id="questionsPage" class="hidden">
 
-    <div class="bow">💜</div>
+      <div style="text-align:center;margin-bottom:25px">
 
-  </div>
+        <h2>Some questions for you ♡</h2>
 
-  <div class="card">
+        <p>Please answer honestly.</p>
 
-    <h2>Our little corner ✨</h2>
+      </div>
 
-    <p>
+      <div id="questionsContainer"></div>
 
-      A tiny place with a thousand little details
+      <div class="card">
 
-      and a touch of lavender magic.
+        <h2 id="finalQuestion"></h2>
 
-    </p>
+        <textarea id="writtenAnswer"
 
-  </div>
+          placeholder="Write your answer here..."
 
-  <div class="footer">
+          maxlength="3000"></textarea>
 
-    Made with love and a little magic 🎀
+      </div>
 
-  </div>
+      <button id="submitAnswers" class="primary-button"
 
-</main>
+        style="width:100%">
 
-<script>
+        Submit My Answers ♡
 
-function answer(choice) {
+      </button>
 
-  const message = document.getElementById("message");
+      <p id="submitMessage"
 
-  message.style.display = "block";
+        role="status"
 
-  message.textContent = "Your answer: " + choice;
+        aria-live="polite"
 
-  createHearts();
+        style="text-align:center;margin-top:20px">
 
-}
+      </p>
 
-function createHearts() {
+    </section>
 
-  for (let i = 0; i < 12; i++) {
+    <!-- Closing page -->
 
-    setTimeout(() => {
+    <section id="closingPage" class="card hidden"
 
-      const heart = document.createElement("div");
+      style="text-align:center">
 
-      heart.className = "floating";
+      <div style="font-size:40px">♡ ✨ ♡</div>
 
-      heart.textContent = ["💜", "💕", "✨", "🌸"][
+      <h2>Thank you for being here</h2>
 
-        Math.floor(Math.random() * 4)
+      <p id="closingNote"></p>
 
-      ];
+      <p id="recipient" style="margin-top:15px"></p>
 
-      heart.style.left = Math.random() * 100 + "vw";
+    </section>
 
-      heart.style.fontSize = (18 + Math.random() * 20) + "px";
+  </main>
 
-      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+  <footer class="footer">
 
-      document.body.appendChild(heart);
+    Made with love ♡
 
-      setTimeout(() => heart.remove(), 8500);
+  </footer>
 
-    }, i * 150);
-
-  }
-
-}
-
-// Floating decorations
-
-setInterval(() => {
-
-  const decoration = document.createElement("div");
-
-  decoration.className = "floating";
-
-  decoration.textContent = ["💜", "♡", "✨", "🌸", "🎀"][
-
-    Math.floor(Math.random() * 5)
-
-  ];
-
-  decoration.style.left = Math.random() * 100 + "vw";
-
-  decoration.style.fontSize = (16 + Math.random() * 20) + "px";
-
-  decoration.style.animationDuration = (6 + Math.random() * 5) + "s";
-
-  document.body.appendChild(decoration);
-
-  setTimeout(() => decoration.remove(), 11000);
-
-}, 900);
-
-</script>
+  <script type="module" src="./Script.js"></script>
 
 </body>
 
