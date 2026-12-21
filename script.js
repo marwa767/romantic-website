@@ -2,7 +2,7 @@ JavaScript
 
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
+alert("JavaScript is working!");
 // SUPABASE CONNECTION
 const SUPABASE_URL = "https://pqztjhewmcaibawwadht.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_btWwSpuifGsLtdeA-S1PKw_9pj8to5z";
