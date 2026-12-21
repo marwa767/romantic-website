@@ -70,6 +70,40 @@ function showPage(pageToShow) {
 
   pages.forEach(page => {
 
+    if (page) {
+
+      page.classList.add("hidden");
+
+    }
+
+  });
+
+  if (pageToShow) {
+
+    pageToShow.classList.remove("hidden");
+
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+}
+
+  const pages = [
+
+    welcomePage,
+
+    envelopePage,
+
+    letterPage,
+
+    questionsPage,
+
+    closingPage
+
+  ];
+
+  pages.forEach(page => {
+
     if (page) page.style.display = "none";
 
   });
