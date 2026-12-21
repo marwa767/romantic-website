@@ -3,13 +3,11 @@ JavaScript
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 // SUPABASE CONNECTION
-
 const SUPABASE_URL = "https://pqztjhewmcaibawwadht.supabase.co";
 
-const sb_publishable_btWwSpuifGsLtdeA-S1PKw_9pj8to5z
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
 // WEBSITE ELEMENTS
 
 const welcomePage = document.getElementById("welcomePage");
